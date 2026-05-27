@@ -1,0 +1,8 @@
+﻿node_modules
+.next
+.vercel
+.git
+*.log
+.env.local
+facility_horticulture_special_submit
+*.zip
