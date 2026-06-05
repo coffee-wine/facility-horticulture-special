@@ -156,12 +156,12 @@ export default function PlanReviewPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-green-50 via-white to-gray-50">
+    <div className="min-h-screen bg-slate-50">
       {/* Header */}
-      <div className="border-b border-green-100 bg-white/80 backdrop-blur-sm">
+      <div className="bg-gradient-to-r from-blue-700 to-blue-500">
         <div className="mx-auto max-w-5xl px-4 py-8">
-          <h1 className="text-2xl font-bold text-green-900">不同气候区设施园艺周年生产方案智能评审与优化</h1>
-          <p className="mt-1 text-sm text-gray-500">
+          <h1 className="text-2xl font-bold text-white">不同气候区设施园艺周年生产方案智能评审与优化</h1>
+          <p className="mt-1 text-sm text-blue-100">
             提交周年生产方案文本，获取分项评分、问题清单和优化方向建议。
           </p>
         </div>
@@ -172,7 +172,7 @@ export default function PlanReviewPage() {
         <div className="mb-6 flex flex-wrap gap-3">
           <button
             onClick={() => loadSample(COMPLETE_SAMPLE)}
-            className="rounded-lg border border-green-300 bg-white px-4 py-2 text-sm font-medium text-green-700 transition hover:bg-green-50"
+            className="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
           >
             填充完整方案示例
           </button>
@@ -185,7 +185,7 @@ export default function PlanReviewPage() {
           <button
             onClick={handleSubmit}
             disabled={loading}
-            className="rounded-lg bg-green-700 px-6 py-2 text-sm font-medium text-white transition hover:bg-green-800 disabled:opacity-50"
+            className="rounded-lg bg-cta px-6 py-2 text-sm font-medium text-white transition hover:bg-cta-hover disabled:opacity-50"
           >
             {loading ? "评审中..." : "提交评审"}
           </button>
@@ -198,7 +198,7 @@ export default function PlanReviewPage() {
         <div className="grid gap-6 lg:grid-cols-2">
           {/* Meta info */}
           <div className="rounded-xl border bg-white p-5 shadow-sm">
-            <h2 className="mb-4 text-sm font-semibold text-gray-500">方案信息</h2>
+            <h2 className="mb-4 text-sm font-semibold text-gray-700">方案信息</h2>
             <div className="grid gap-4 sm:grid-cols-2">
               {selectFields.map(({ field, options }) => (
                 <div key={field}>
@@ -206,7 +206,7 @@ export default function PlanReviewPage() {
                   <select
                     value={form[field] as string}
                     onChange={(e) => setField(field, e.target.value)}
-                    className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-green-400 focus:outline-none"
+                    className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
                   >
                     <option value="">请选择</option>
                     {options.map((opt) => (
@@ -225,7 +225,7 @@ export default function PlanReviewPage() {
                   value={form.expected_output}
                   onChange={(e) => setField("expected_output", e.target.value)}
                   placeholder="可选"
-                  className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-green-400 focus:outline-none"
+                  className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
                 />
               </div>
               <div>
@@ -235,7 +235,7 @@ export default function PlanReviewPage() {
                   value={form.constraints}
                   onChange={(e) => setField("constraints", e.target.value)}
                   placeholder="可选"
-                  className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-green-400 focus:outline-none"
+                  className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
                 />
               </div>
             </div>
@@ -243,13 +243,13 @@ export default function PlanReviewPage() {
 
           {/* Plan text */}
           <div className="rounded-xl border bg-white p-5 shadow-sm">
-            <h2 className="mb-4 text-sm font-semibold text-gray-500">方案正文</h2>
+            <h2 className="mb-4 text-sm font-semibold text-gray-700">方案正文</h2>
             <textarea
               value={form.plan_text}
               onChange={(e) => setField("plan_text", e.target.value)}
               placeholder="请输入周年生产方案，建议包含设施选型、茬口安排、环境调控、水肥管理和病虫害防控等内容..."
               rows={14}
-              className="w-full resize-y rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-green-400 focus:outline-none"
+              className="w-full resize-y rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
             />
             <p className="mt-1 text-right text-[10px] text-gray-400">
               {form.plan_text.length} 字
@@ -282,7 +282,7 @@ export default function PlanReviewPage() {
             {/* Extra data */}
             {result.data.dimension_scores && (
               <div className="rounded-xl border bg-white p-5 shadow-sm">
-                <h3 className="mb-4 text-sm font-semibold text-gray-500">分项评分</h3>
+                <h3 className="mb-4 text-sm font-semibold text-gray-700">分项评分</h3>
                 <div className="grid gap-3 sm:grid-cols-2">
                   {Object.entries(result.data.dimension_scores).map(([name, score]) => {
                     const pct = Math.min((score / 20) * 100, 100);

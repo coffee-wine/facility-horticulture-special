@@ -192,11 +192,11 @@ export default function EvaluationDashboardPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-green-50 via-white to-gray-50">
-      <div className="border-b border-green-100 bg-white/80 backdrop-blur-sm">
+    <div className="min-h-screen bg-slate-50">
+      <div className="bg-gradient-to-r from-blue-700 to-blue-500">
         <div className="mx-auto max-w-5xl px-4 py-8">
-          <h1 className="text-2xl font-bold text-green-900">过程性评价与学习诊断看板</h1>
-          <p className="mt-1 text-sm text-gray-500">
+          <h1 className="text-2xl font-bold text-white">过程性评价与学习诊断看板</h1>
+          <p className="mt-1 text-sm text-blue-100">
             教师可以查看班级整体学习风险；学生可以查看个人学习进度、薄弱点和改进建议。
           </p>
         </div>
@@ -206,7 +206,7 @@ export default function EvaluationDashboardPage() {
         <div className="mb-6 flex flex-wrap gap-3">
           <button
             onClick={() => loadSample(NORMAL_SAMPLE)}
-            className="rounded-lg border border-green-300 bg-white px-4 py-2 text-sm font-medium text-green-700 transition hover:bg-green-50"
+            className="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
           >
             填充正常学习示例
           </button>
@@ -219,7 +219,7 @@ export default function EvaluationDashboardPage() {
           <button
             onClick={handleSubmit}
             disabled={loading}
-            className="rounded-lg bg-green-700 px-6 py-2 text-sm font-medium text-white transition hover:bg-green-800 disabled:opacity-50"
+            className="rounded-lg bg-cta px-6 py-2 text-sm font-medium text-white transition hover:bg-cta-hover disabled:opacity-50"
           >
             {loading ? "诊断中..." : "开始诊断"}
           </button>
@@ -230,7 +230,7 @@ export default function EvaluationDashboardPage() {
 
         {students.length > 0 && (
           <div className="rounded-xl border bg-white p-5 shadow-sm">
-            <h2 className="mb-4 text-sm font-semibold text-gray-500">
+            <h2 className="mb-4 text-sm font-semibold text-gray-700">
               学生过程性学习数据（{students.length} 人）
             </h2>
             <div className="overflow-x-auto">
@@ -256,7 +256,7 @@ export default function EvaluationDashboardPage() {
                           type="text"
                           value={s.student_id}
                           onChange={(e) => setStudentField(i, "student_id", e.target.value)}
-                          className="w-full rounded border border-gray-200 px-2 py-1 text-xs focus:border-green-400 focus:outline-none"
+                          className="w-full rounded border border-gray-200 px-2 py-1 text-xs focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
                         />
                       </td>
                       <td className="px-2 py-1.5">
@@ -264,7 +264,7 @@ export default function EvaluationDashboardPage() {
                           type="text"
                           value={s.name}
                           onChange={(e) => setStudentField(i, "name", e.target.value)}
-                          className="w-full rounded border border-gray-200 px-2 py-1 text-xs focus:border-green-400 focus:outline-none"
+                          className="w-full rounded border border-gray-200 px-2 py-1 text-xs focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
                         />
                       </td>
                       <td className="px-2 py-1.5">
@@ -272,7 +272,7 @@ export default function EvaluationDashboardPage() {
                           type="number" min={0}
                           value={s.learning_minutes}
                           onChange={(e) => setStudentField(i, "learning_minutes", e.target.value)}
-                          className="w-full rounded border border-gray-200 px-2 py-1 text-right text-xs focus:border-green-400 focus:outline-none"
+                          className="w-full rounded border border-gray-200 px-2 py-1 text-right text-xs focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
                         />
                       </td>
                       <td className="px-2 py-1.5">
@@ -280,7 +280,7 @@ export default function EvaluationDashboardPage() {
                           type="number" min={0} max={100}
                           value={Math.round(s.chapter_progress * 100)}
                           onChange={(e) => setStudentField(i, "chapter_progress", e.target.value)}
-                          className="w-full rounded border border-gray-200 px-2 py-1 text-right text-xs focus:border-green-400 focus:outline-none"
+                          className="w-full rounded border border-gray-200 px-2 py-1 text-right text-xs focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
                         />
                       </td>
                       <td className="px-2 py-1.5">
@@ -288,7 +288,7 @@ export default function EvaluationDashboardPage() {
                           type="number" min={0} max={100}
                           value={s.quiz_score}
                           onChange={(e) => setStudentField(i, "quiz_score", e.target.value)}
-                          className="w-full rounded border border-gray-200 px-2 py-1 text-right text-xs focus:border-green-400 focus:outline-none"
+                          className="w-full rounded border border-gray-200 px-2 py-1 text-right text-xs focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
                         />
                       </td>
                       <td className="px-2 py-1.5">
@@ -296,7 +296,7 @@ export default function EvaluationDashboardPage() {
                           type="number" min={0} max={100}
                           value={s.assignment_score}
                           onChange={(e) => setStudentField(i, "assignment_score", e.target.value)}
-                          className="w-full rounded border border-gray-200 px-2 py-1 text-right text-xs focus:border-green-400 focus:outline-none"
+                          className="w-full rounded border border-gray-200 px-2 py-1 text-right text-xs focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
                         />
                       </td>
                       <td className="px-2 py-1.5">
@@ -304,7 +304,7 @@ export default function EvaluationDashboardPage() {
                           type="number" min={0}
                           value={s.simulation_count}
                           onChange={(e) => setStudentField(i, "simulation_count", e.target.value)}
-                          className="w-full rounded border border-gray-200 px-2 py-1 text-right text-xs focus:border-green-400 focus:outline-none"
+                          className="w-full rounded border border-gray-200 px-2 py-1 text-right text-xs focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
                         />
                       </td>
                       <td className="px-2 py-1.5">
@@ -312,7 +312,7 @@ export default function EvaluationDashboardPage() {
                           type="number" min={0}
                           value={s.interaction_count ?? 0}
                           onChange={(e) => setStudentField(i, "interaction_count", e.target.value)}
-                          className="w-full rounded border border-gray-200 px-2 py-1 text-right text-xs focus:border-green-400 focus:outline-none"
+                          className="w-full rounded border border-gray-200 px-2 py-1 text-right text-xs focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
                         />
                       </td>
                       <td className="px-2 py-1.5">
@@ -321,7 +321,7 @@ export default function EvaluationDashboardPage() {
                           value={(s.weak_points ?? []).join("、")}
                           onChange={(e) => setStudentField(i, "weak_points", e.target.value)}
                           placeholder="逗号分隔"
-                          className="w-full rounded border border-gray-200 px-2 py-1 text-xs focus:border-green-400 focus:outline-none"
+                          className="w-full rounded border border-gray-200 px-2 py-1 text-xs focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
                         />
                       </td>
                     </tr>
@@ -353,7 +353,7 @@ export default function EvaluationDashboardPage() {
             <IssueList issues={result.issues} />
 
             <div className="rounded-xl border bg-white p-5 shadow-sm">
-              <h3 className="mb-4 text-sm font-semibold text-gray-500">班级概览</h3>
+              <h3 className="mb-4 text-sm font-semibold text-gray-700">班级概览</h3>
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <div>
                   <p className="text-xs text-gray-400">平均分</p>
@@ -392,7 +392,7 @@ export default function EvaluationDashboardPage() {
             </div>
 
             <div className="rounded-xl border bg-white p-5 shadow-sm">
-              <h3 className="mb-4 text-sm font-semibold text-gray-500">学生报告</h3>
+              <h3 className="mb-4 text-sm font-semibold text-gray-700">学生报告</h3>
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[600px] text-sm">
                   <thead>
@@ -442,7 +442,7 @@ export default function EvaluationDashboardPage() {
 
             {/* Student personal diagnosis */}
             <div className="rounded-xl border bg-white p-5 shadow-sm">
-              <h3 className="mb-4 text-sm font-semibold text-gray-500">学生个人学习诊断</h3>
+              <h3 className="mb-4 text-sm font-semibold text-gray-700">学生个人学习诊断</h3>
               <p className="mb-4 text-xs text-gray-400">
                 选择一名学生，查看个人学习数据与诊断结果。
               </p>
@@ -452,7 +452,7 @@ export default function EvaluationDashboardPage() {
                 <select
                   value={selectedStudentId}
                   onChange={(e) => setSelectedStudentId(e.target.value)}
-                  className="w-full max-w-xs rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-green-400 focus:outline-none"
+                  className="w-full max-w-xs rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
                 >
                   <option value="">请选择</option>
                   {students.map((s) => (

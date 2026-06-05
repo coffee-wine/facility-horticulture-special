@@ -163,12 +163,12 @@ export default function EnvironmentSimulatorPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-green-50 via-white to-gray-50">
+    <div className="min-h-screen bg-slate-50">
       {/* Header */}
-      <div className="border-b border-green-100 bg-white/80 backdrop-blur-sm">
+      <div className="bg-gradient-to-r from-blue-700 to-blue-500">
         <div className="mx-auto max-w-5xl px-4 py-8">
-          <h1 className="text-2xl font-bold text-green-900">温室环境参数调控模拟器</h1>
-          <p className="mt-1 text-sm text-gray-500">
+          <h1 className="text-2xl font-bold text-white">温室环境参数调控模拟器</h1>
+          <p className="mt-1 text-sm text-blue-100">
             选择气候区、设施类型、作物和环境参数，模拟温室环境调控方案并获得教学反馈。
           </p>
         </div>
@@ -179,7 +179,7 @@ export default function EnvironmentSimulatorPage() {
         <div className="mb-6 flex flex-wrap gap-3">
           <button
             onClick={() => loadSample(NORMAL_SAMPLE)}
-            className="rounded-lg border border-green-300 bg-white px-4 py-2 text-sm font-medium text-green-700 transition hover:bg-green-50"
+            className="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
           >
             填充正常示例
           </button>
@@ -192,7 +192,7 @@ export default function EnvironmentSimulatorPage() {
           <button
             onClick={handleSubmit}
             disabled={loading}
-            className="rounded-lg bg-green-700 px-6 py-2 text-sm font-medium text-white transition hover:bg-green-800 disabled:opacity-50"
+            className="rounded-lg bg-cta px-6 py-2 text-sm font-medium text-white transition hover:bg-cta-hover disabled:opacity-50"
           >
             {loading ? "模拟中..." : "开始模拟"}
           </button>
@@ -205,7 +205,7 @@ export default function EnvironmentSimulatorPage() {
         <div className="grid gap-6 lg:grid-cols-2">
           {/* Basic info */}
           <div className="rounded-xl border bg-white p-5 shadow-sm">
-            <h2 className="mb-4 text-sm font-semibold text-gray-500">基本信息</h2>
+            <h2 className="mb-4 text-sm font-semibold text-gray-700">基本信息</h2>
             <div className="grid gap-4 sm:grid-cols-2">
               {(Object.keys(selectOptions) as FieldName[]).slice(0, 5).map((field) => (
                 <div key={field}>
@@ -213,7 +213,7 @@ export default function EnvironmentSimulatorPage() {
                   <select
                     value={form[field] as string}
                     onChange={(e) => setField(field, e.target.value)}
-                    className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-green-400 focus:outline-none"
+                    className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
                   >
                     <option value="">请选择</option>
                     {(selectOptions[field] ?? []).map((opt) => (
@@ -227,7 +227,7 @@ export default function EnvironmentSimulatorPage() {
 
           {/* Environmental params */}
           <div className="rounded-xl border bg-white p-5 shadow-sm">
-            <h2 className="mb-4 text-sm font-semibold text-gray-500">环境参数</h2>
+            <h2 className="mb-4 text-sm font-semibold text-gray-700">环境参数</h2>
             <div className="grid gap-4 sm:grid-cols-2">
               {/* Ventilation slider */}
               <div className="sm:col-span-2">
@@ -239,7 +239,7 @@ export default function EnvironmentSimulatorPage() {
                   min={0} max={100} step={1}
                   value={form.ventilation}
                   onChange={(e) => setField("ventilation", Number(e.target.value))}
-                  className="w-full accent-green-700"
+                  className="w-full accent-green-500"
                 />
                 <div className="flex justify-between text-[10px] text-gray-400">
                   <span>0</span><span>100</span>
@@ -256,7 +256,7 @@ export default function EnvironmentSimulatorPage() {
                   min={0} max={100} step={5}
                   value={form.shading}
                   onChange={(e) => setField("shading", Number(e.target.value))}
-                  className="w-full accent-green-700"
+                  className="w-full accent-green-500"
                 />
                 <div className="flex justify-between text-[10px] text-gray-400">
                   <span>0</span><span>100</span>
@@ -269,7 +269,7 @@ export default function EnvironmentSimulatorPage() {
                 <select
                   value={form.irrigation}
                   onChange={(e) => setField("irrigation", e.target.value)}
-                  className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-green-400 focus:outline-none"
+                  className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
                 >
                   {(selectOptions.irrigation ?? []).map((opt) => (
                     <option key={opt} value={opt}>{opt}</option>
@@ -285,7 +285,7 @@ export default function EnvironmentSimulatorPage() {
                   value={form.heating_temperature}
                   onChange={(e) => setField("heating_temperature", e.target.value)}
                   placeholder="可选"
-                  className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-green-400 focus:outline-none"
+                  className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
                 />
               </div>
 
@@ -297,7 +297,7 @@ export default function EnvironmentSimulatorPage() {
                   value={form.lighting_hours}
                   onChange={(e) => setField("lighting_hours", e.target.value)}
                   placeholder="可选"
-                  className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-green-400 focus:outline-none"
+                  className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
                 />
               </div>
 
@@ -309,7 +309,7 @@ export default function EnvironmentSimulatorPage() {
                   value={form.co2}
                   onChange={(e) => setField("co2", e.target.value)}
                   placeholder="可选"
-                  className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-green-400 focus:outline-none"
+                  className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
                 />
               </div>
             </div>

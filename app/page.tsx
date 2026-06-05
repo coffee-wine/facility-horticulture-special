@@ -25,14 +25,14 @@ const features = [
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-green-50 via-white to-gray-50">
+    <div className="min-h-screen bg-slate-50">
       {/* Hero */}
-      <section className="border-b border-green-100 bg-white/80 backdrop-blur-sm">
-        <div className="mx-auto max-w-4xl px-4 py-12 text-center sm:py-16">
-          <h1 className="mb-3 text-3xl font-bold tracking-tight text-green-900 sm:text-4xl">
+      <section className="bg-gradient-to-r from-blue-700 to-blue-500">
+        <div className="mx-auto max-w-4xl px-4 py-14 text-center sm:py-18">
+          <h1 className="mb-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
             《设施园艺学》课程特色功能智能体
           </h1>
-          <p className="mx-auto max-w-2xl text-sm leading-relaxed text-gray-500">
+          <p className="mx-auto max-w-2xl text-sm leading-relaxed text-blue-100">
             实践训练与学习诊断智能体第一版 &mdash; 涵盖温室调控模拟、周年生产方案评审、
             AI 作物监测演示、过程性评价四大教学功能
           </p>

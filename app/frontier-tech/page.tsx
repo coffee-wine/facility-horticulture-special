@@ -187,12 +187,12 @@ export default function FrontierTechPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-green-50 via-white to-gray-50">
+    <div className="min-h-screen bg-slate-50">
       {/* Header */}
-      <div className="border-b border-green-100 bg-white/80 backdrop-blur-sm">
+      <div className="bg-gradient-to-r from-blue-700 to-blue-500">
         <div className="mx-auto max-w-5xl px-4 py-8">
-          <h1 className="text-2xl font-bold text-green-900">前沿技术体验演示</h1>
-          <p className="mt-1 text-sm text-gray-500">
+          <h1 className="text-2xl font-bold text-white">前沿技术体验演示</h1>
+          <p className="mt-1 text-sm text-blue-100">
             第一版以 AI 作物长势监测作为代表性前沿技术进行演示，了解智能技术在现代设施园艺中的应用。
           </p>
         </div>
@@ -203,7 +203,7 @@ export default function FrontierTechPage() {
         <div className="mb-6 flex flex-wrap gap-3">
           <button
             onClick={() => loadSample(NORMAL_SAMPLE)}
-            className="rounded-lg border border-green-300 bg-white px-4 py-2 text-sm font-medium text-green-700 transition hover:bg-green-50"
+            className="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
           >
             填充正常示例
           </button>
@@ -216,7 +216,7 @@ export default function FrontierTechPage() {
           <button
             onClick={handleSubmit}
             disabled={loading}
-            className="rounded-lg bg-green-700 px-6 py-2 text-sm font-medium text-white transition hover:bg-green-800 disabled:opacity-50"
+            className="rounded-lg bg-cta px-6 py-2 text-sm font-medium text-white transition hover:bg-cta-hover disabled:opacity-50"
           >
             {loading ? "分析中..." : "开始分析"}
           </button>
@@ -229,7 +229,7 @@ export default function FrontierTechPage() {
         <div className="grid gap-6 lg:grid-cols-2">
           {/* Basic info */}
           <div className="rounded-xl border bg-white p-5 shadow-sm">
-            <h2 className="mb-4 text-sm font-semibold text-gray-500">作物与图片来源</h2>
+            <h2 className="mb-4 text-sm font-semibold text-gray-700">作物与图片来源</h2>
             <div className="grid gap-4 sm:grid-cols-2">
               {selectFields.slice(0, 2).map(({ field, options }) => (
                 <div key={field}>
@@ -237,7 +237,7 @@ export default function FrontierTechPage() {
                   <select
                     value={form[field] as string}
                     onChange={(e) => setField(field, e.target.value)}
-                    className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-green-400 focus:outline-none"
+                    className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
                   >
                     <option value="">请选择</option>
                     {options.map((opt) => (
@@ -260,7 +260,7 @@ export default function FrontierTechPage() {
                       onClick={() => setField("sample_image", img.value)}
                       className={`rounded-lg border px-2 py-2 text-xs transition ${form.sample_image === img.value
                           ? "border-green-500 bg-green-50 font-medium text-green-700"
-                          : "border-gray-200 bg-white text-gray-500 hover:border-green-300"
+                          : "border-gray-200 bg-white text-gray-500 hover:border-blue-300"
                         }`}
                     >
                       {img.label}
@@ -281,7 +281,7 @@ export default function FrontierTechPage() {
 
           {/* Description & meta */}
           <div className="rounded-xl border bg-white p-5 shadow-sm">
-            <h2 className="mb-4 text-sm font-semibold text-gray-500">场景与设置</h2>
+            <h2 className="mb-4 text-sm font-semibold text-gray-700">场景与设置</h2>
             <div className="space-y-4">
               <div>
                 <label className="mb-1 block text-xs font-medium text-gray-600">场景描述</label>
@@ -290,7 +290,7 @@ export default function FrontierTechPage() {
                   onChange={(e) => setField("scene_description", e.target.value)}
                   placeholder="描述作物当前的长势、叶片状态或疑似问题..."
                   rows={4}
-                  className="w-full resize-y rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-green-400 focus:outline-none"
+                  className="w-full resize-y rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
                 />
               </div>
 
@@ -301,7 +301,7 @@ export default function FrontierTechPage() {
                     <select
                       value={form[field] as string}
                       onChange={(e) => setField(field, e.target.value)}
-                      className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-green-400 focus:outline-none"
+                      className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
                     >
                       <option value="">请选择</option>
                       {options.map((opt) => (
@@ -318,7 +318,7 @@ export default function FrontierTechPage() {
                     value={form.monitoring_goal}
                     onChange={(e) => setField("monitoring_goal", e.target.value)}
                     placeholder="如：判断长势、发现异常、了解 AI 监测"
-                    className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-green-400 focus:outline-none"
+                    className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
                   />
                 </div>
               </div>
@@ -351,7 +351,7 @@ export default function FrontierTechPage() {
             {/* Extra data */}
             {result.data.growth_status && (
               <div className="rounded-xl border bg-white p-5 shadow-sm">
-                <h3 className="mb-3 text-sm font-semibold text-gray-500">长势分析</h3>
+                <h3 className="mb-3 text-sm font-semibold text-gray-700">长势分析</h3>
                 <div className="mb-2">
                   <span className="text-xs text-gray-400">长势状态：</span>
                   <span className="text-sm font-medium text-gray-800">{result.data.growth_status}</span>

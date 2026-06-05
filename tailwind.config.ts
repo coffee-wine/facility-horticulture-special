@@ -7,7 +7,19 @@ const config: Config = {
     "./lib/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
-    extend: {},
+    extend: {
+      colors: {
+        tech: {
+          DEFAULT: "#1D4ED8",
+          light: "#3B82F6",
+          dark: "#1E40AF",
+        },
+        cta: {
+          DEFAULT: "#22C55E",
+          hover: "#16A34A",
+        },
+      },
+    },
   },
   plugins: [],
 };
